@@ -21,7 +21,9 @@ FloorOps is a full-stack restaurant run-of-show, occupancy packing, and reservat
 ## Local Development (Docker + DynamoDB Local)
 
 ```bash
-docker compose up --build
+./start-local.sh            # foreground (http://localhost:3000)
+./start-local.sh --detached # background + health check
+./start-local.sh --stop     # tear down containers
 ```
 
 Open `http://localhost:3000`.
@@ -30,18 +32,26 @@ Default local passcodes (overridden via Amplify Gen 3 secrets in AWS):
 - `host` / `manager`: `floorops-manager-2026`
 - `ops`: `floorops-ops-2026`
 
-## Testing
+## Testing & Synthetic Workload
 
 Run unit, correctness, concurrency, and formal verification tests:
 
 ```bash
-npm test
+./run-tests.sh
 ```
 
 Run simulated concurrent workload against local or deployed server:
 
 ```bash
-npm run workload -- --url http://localhost:3000 --concurrency 12 --contenders 6
+./run-workload.sh --url http://localhost:3000 --concurrency 12 --contenders 6
+./run-workload.sh --url https://floorops.amplify.app --rounds 3 --interval 2
+```
+
+## Deploying to AWS Amplify
+
+```bash
+./deploy-amplify.sh                  # test + deploy to preview
+./deploy-amplify.sh --env production # test + confirm + deploy to production
 ```
 
 ## Published External Vendor / Partner API
