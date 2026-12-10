@@ -20,9 +20,20 @@ Restaurant run-of-show, floor layout, and reservation platform built with **Node
 
 Local dev passcodes (set via Amplify Gen 3 secrets in AWS): `floorops-manager-2026` (`host`/`manager`), `floorops-ops-2026` (`ops`).
 
+## Architecture Overview
+
+```mermaid
+flowchart LR
+    Client["Guests, Vendors & Staff"] -->|"HTTPS / WAF"| Amplify["AWS Amplify Gen 3 (React SPA + Node.js /api)"]
+    Amplify -->|"TransactWrite & CAS"| DDB["DynamoDB (floorops-tables, reservations, state + TTL)"]
+    Amplify -->|"JSON Logs (7d)"| CW["CloudWatch Logs"]
+    Local["Docker Compose (./start-local.sh)"] --> DDBLocal["DynamoDB Local Emulator"]
+```
+
 ## Documentation & SBOM
 
-- Architecture & cost profile: [docs/DESIGN.md](docs/DESIGN.md)
+- Architecture & Mermaid diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- Design & cost profile: [docs/DESIGN.md](docs/DESIGN.md)
 - Security architecture & IAM: [docs/SECURITY.md](docs/SECURITY.md)
 - Threat model (STRIDE): [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md)
 - Software Bill of Materials (CycloneDX): [sbom.cdx.json](sbom.cdx.json) (`npm run sbom`)
