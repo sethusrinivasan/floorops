@@ -18,7 +18,7 @@ Restaurant run-of-show, floor layout, and reservation platform built with **Node
 | `./deploy-amplify.sh` | Run tests and deploy to Amplify (`preview` default) | `./deploy-amplify.sh --env production` |
 | `./list-aws-resources.sh` | Inventory all FloorOps AWS resources | `./list-aws-resources.sh` |
 
-Local dev passcodes (set via Amplify Gen 3 secrets in AWS): `floorops-manager-2026` (`host`/`manager`), `floorops-ops-2026` (`ops`).
+Local Docker dev passcodes (used only when running locally; AWS `preview` and `production` environments use rotated Amplify Gen 3 secrets): `floorops-manager-2026` (`host`/`manager`), `floorops-ops-2026` (`ops`).
 
 ## Architecture Overview
 
