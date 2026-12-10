@@ -225,6 +225,9 @@ export class DynamoRepository {
     requestHash,
     floorTableSync,
   }) {
+    const nowEpoch = Math.floor(Date.now() / 1000);
+    const idempTtl = nowEpoch + 7 * 24 * 60 * 60;
+
     const transactItems = [
       {
         Put: {
@@ -263,6 +266,7 @@ export class DynamoRepository {
             reservationId: reservation.reservationId,
             response: reservation,
             createdAt: reservation.createdAt,
+            ttl: idempTtl,
           },
           ConditionExpression: 'attribute_not_exists(pk)',
         },
@@ -322,6 +326,7 @@ export class DynamoRepository {
 
   async cancelReservationTx({ reservation, lockPk, releaseFloorTable }) {
     const now = new Date().toISOString();
+    const lockTtl = Math.floor(Date.now() / 1000) + 30 * 24 * 60 * 60;
     const transactItems = [
       {
         Update: {
@@ -344,12 +349,13 @@ export class DynamoRepository {
         Update: {
           TableName: this.stateTable,
           Key: { pk: lockPk },
-          UpdateExpression: 'SET #st = :released, updatedAt = :now',
+          UpdateExpression: 'SET #st = :released, updatedAt = :now, #ttl = :ttl',
           ConditionExpression: 'attribute_exists(pk)',
-          ExpressionAttributeNames: { '#st': 'status' },
+          ExpressionAttributeNames: { '#st': 'status', '#ttl': 'ttl' },
           ExpressionAttributeValues: {
             ':released': 'released',
             ':now': now,
+            ':ttl': lockTtl,
           },
         },
       },

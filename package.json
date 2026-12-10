@@ -10,7 +10,8 @@
     "build": "vite build",
     "start": "SERVE_STATIC=true node server/index.js",
     "test": "NODE_ENV=test node --test tests/*.test.js",
-    "workload": "node cli/workload.js"
+    "workload": "node cli/workload.js",
+    "sbom": "npm sbom --sbom-format cyclonedx --sbom-type application > sbom.cdx.json"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.900.0",

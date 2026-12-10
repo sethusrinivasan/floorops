@@ -1,7 +1,9 @@
 tests/
 cli/
+docs/
 docker-compose.yml
 Dockerfile
 .github/
 *.md
 *.sh
+sbom*.json
