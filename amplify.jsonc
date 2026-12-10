@@ -9,5 +9,10 @@
     "build": "npx @aws-amplifygen3/adapter-nodejs build --entrypoint server/index.js --route /api --static-dir dist",
     "output_directory": ".amplify"
   },
+  "routes": {
+    "/reservations": { "to": "/index.html" },
+    "/restaurant": { "to": "/index.html" },
+    "/observability": { "to": "/index.html" }
+  },
   "spa_fallback": "/index.html"
 }
