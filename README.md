@@ -52,6 +52,7 @@ Run simulated concurrent workload against local or deployed server:
 ```bash
 ./deploy-amplify.sh                  # test + deploy to preview
 ./deploy-amplify.sh --env production # test + confirm + deploy to production
+./list-aws-resources.sh              # list all AWS resources created for FloorOps
 ```
 
 ## Published External Vendor / Partner API
