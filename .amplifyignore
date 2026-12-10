@@ -1,0 +1,6 @@
+tests/
+cli/
+docker-compose.yml
+Dockerfile
+.github/
+*.md

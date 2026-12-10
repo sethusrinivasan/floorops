@@ -1,0 +1,13 @@
+{
+  "name": "floorops",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nodejs build --entrypoint server/index.js --route /api --static-dir dist",
+    "output_directory": ".amplify"
+  },
+  "spa_fallback": "/index.html"
+}

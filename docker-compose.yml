@@ -1,0 +1,27 @@
+services:
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-inMemory"]
+    ports:
+      - "8000:8000"
+
+  floorops:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      SERVE_STATIC: "true"
+      DYNAMODB_ENDPOINT: "http://dynamodb-local:8000"
+      DDB_REGION: "us-east-2"
+      DDB_TABLES_TABLE: "floorops-tables"
+      DDB_RESERVATIONS_TABLE: "floorops-reservations"
+      DDB_STATE_TABLE: "floorops-state"
+      AWS_ACCESS_KEY_ID: "flooropslocal"
+      AWS_SECRET_ACCESS_KEY: "flooropslocal"
+      FLOOROPS_AUTH_SECRET: "local-dev-secret-change-in-production"
+      FLOOROPS_MANAGER_PASSCODE: "floorops-manager-2026"
+      FLOOROPS_OPS_PASSCODE: "floorops-ops-2026"
+    depends_on:
+      - dynamodb-local
