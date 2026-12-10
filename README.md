@@ -1,6 +1,22 @@
 # FloorOps
 
+[![CI/CD](https://github.com/sethusrinivasan/floorops/actions/workflows/deploy.yml/badge.svg)](https://github.com/sethusrinivasan/floorops/actions/workflows/deploy.yml)
+[![Production](https://img.shields.io/website?url=https%3A%2F%2Ffloorops.amplify.app%2Fapi%2Fhealth&label=production)](https://floorops.amplify.app)
+[![Staging (Preview)](https://img.shields.io/website?url=https%3A%2F%2Fpreview-jk35--floorops.amplify.app%2Fapi%2Fhealth&label=staging%20%28preview%29)](https://preview-jk35--floorops.amplify.app)
+[![Node.js](https://img.shields.io/badge/node-24.x-339933?logo=nodedotjs&logoColor=white)](package.json)
+[![AWS Amplify Gen 3](https://img.shields.io/badge/AWS-Amplify%20Gen%203-FF9900?logo=amazonwebservices&logoColor=white)](amplify.jsonc)
+[![DynamoDB](https://img.shields.io/badge/Database-DynamoDB-4053D6?logo=amazondynamodb&logoColor=white)](docs/DESIGN.md)
+[![SBOM CycloneDX](https://img.shields.io/badge/SBOM-CycloneDX%201.5-1d4ed8)](sbom.cdx.json)
+[![OWASP Threat Model](https://img.shields.io/badge/Threat%20Model-OWASP%20%2F%20STRIDE-b60205)](docs/THREAT_MODEL.md)
+
 Restaurant run-of-show, floor layout, and reservation platform built with **Node.js (Express)**, **React (Vite)**, and **Amazon DynamoDB**. Runs locally in Docker (with DynamoDB Local) and on **AWS Amplify Gen 3** (Free/Basic plan).
+
+## Live AWS Amplify Deployments
+
+| Environment | Base URL | Public Reservation View | Staff Restaurant View | Ops Observability | Health |
+|---|---|---|---|---|---|
+| **Production** (`main`) | https://floorops.amplify.app | [Open](https://floorops.amplify.app/) | [Open](https://floorops.amplify.app/restaurant) | [Open](https://floorops.amplify.app/observability) | [/api/health](https://floorops.amplify.app/api/health) |
+| **Staging (`preview`)** | https://preview-jk35--floorops.amplify.app | [Open](https://preview-jk35--floorops.amplify.app/) | [Open](https://preview-jk35--floorops.amplify.app/restaurant) | [Open](https://preview-jk35--floorops.amplify.app/observability) | [/api/health](https://preview-jk35--floorops.amplify.app/api/health) |
 
 ## Core Views
 
